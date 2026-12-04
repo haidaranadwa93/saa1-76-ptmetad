@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "SAA1-76 misfolding with HLDA and parallel-tempering metadynamics: inputs and analysis code"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/haidaranadwa93/saa1-76-ptmetad"
+authors:
+  - family-names: Nadwa
+    given-names: Haidara
+    orcid: "https://orcid.org/0009-0005-1392-9454"
+preferred-citation:
+  type: article
+  title: "Destabilization of Helix III Initiates Early Serum Amyloid A Misfolding by Exposing Its Amyloidogenic Core"
+  authors:
+    - family-names: Nadwa
+      given-names: Haidara
+      orcid: "https://orcid.org/0009-0005-1392-9454"
+    - family-names: Brotzakis
+      given-names: Z. Faidon
+      orcid: "https://orcid.org/0000-0001-7024-1430"
+    - family-names: Santucci
+      given-names: Annalisa
+      orcid: "https://orcid.org/0000-0001-6976-9086"
+    - family-names: Braconi
+      given-names: Daniela
+      orcid: "https://orcid.org/0000-0002-9657-4169"
+    - family-names: Vendruscolo
+      given-names: Michele
+      orcid: "https://orcid.org/0000-0002-3616-1610"
+  journal: "The Journal of Physical Chemistry Letters"
+  year: 2025
+  volume: 16
+  start: 13190
+  end: 13198
+  doi: "10.1021/acs.jpclett.5c03467"

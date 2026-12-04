@@ -1,0 +1,22 @@
+# Python environment for the analysis (GROMACS and PLUMED come from the
+# Leonardo modules; on a laptop add `gromacs` and `plumed` from conda-forge
+# if you want to run steps 5-8 locally).
+#
+#   conda env create -f environment.yml
+#   conda activate saa-ptmetad
+#   pip install -e .
+#
+# After your first successful run, record the exact versions you used:
+#   conda env export --no-builds > environment.lock.yml
+name: saa-ptmetad
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - scipy>=1.10
+  - matplotlib>=3.7
+  - pyyaml>=6.0
+  - mdtraj>=1.9.9
+  - pytest
+  - pip

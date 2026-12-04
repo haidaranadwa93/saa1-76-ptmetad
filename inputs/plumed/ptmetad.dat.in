@@ -1,0 +1,45 @@
+# PT-MetaD: well-tempered metadynamics on the HLDA CV (eq. 1 of the paper).
+# This is the plumed_temp.dat used for the published run. The only change is
+# TEMP=temp, now a placeholder that hpc/03_prepare_replicas.sh replaces by the
+# replica temperature. COLVAR columns: 0 time, 1-3 alpha_1..3, 4-6 CM.1..3,
+# 7 comb, 8 ptmetad.bias (PLUMED appends the replica number: COLVAR.6).
+
+
+MOLINFO STRUCTURE=ref.pdb
+
+energy: ENERGY
+
+MOLINFO STRUCTURE=a-helix-1.pdb
+alpha_1: ALPHARMSD RESIDUES=all TYPE=DRMSD
+
+MOLINFO STRUCTURE=a-helix-2.pdb
+alpha_2: ALPHARMSD RESIDUES=all TYPE=DRMSD
+
+MOLINFO STRUCTURE=a-helix-3.pdb
+alpha_3: ALPHARMSD RESIDUES=all TYPE=DRMSD
+
+#center_1 the center of a-helix-1
+center_1: center ATOMS=27,29,36,37,38,40,56,57,58,60,76,77,78,80,87,88,89,91,107,108,109,111,126,127,128,130,133,134,135,137,148,149,150,152,158,159,160,162,178,179,180,182,190,191,192,194,197,198,199,201,207,208,209,211,231,232,233,235,243,244,245,247,260,261,262,264,284,285,286,288,308,309,310,312,318,319,320,322,339,340,341,343,350,351,352,354,362,363,364,366,379,380,381,383,403,404,405,407,418,419,420,422,428,429
+
+#center_2 the center of a-helix-2
+center_2: center ATOMS=491,493,500,501,502,504,512,513,514,516,534,535,536,538,555,556,557,559,575,576,577,579,592,593,594,596,602,603,604,606,626,627,628,630,633,634,635,637,647,648,649,651,668,669,670,672,680,681,682,684,690,691,692,694,700,701,702,704,722,723,724,726,746,747
+
+#center_3 the center of a-helix-3
+center_3: center ATOMS=755,759,767,768,769,771,774,775,776,778,781,782,783,785,797,798,799,801,821,822,823,825,831,832,833,835,841,842,843,845,856,857,858,860,866,867,868,870,885,886,887,889,896,897,898,900,908,909,910,912,918,919,920,922,942,943,944,946,957,958,959,961,971,972,973,975,990,991,992,994,1007,1008,1009,1011,1031,1032,1033,1035,1051,1052,1053,1055,1071,1072
+
+CM: CONTACTMAP ATOMS1=center_1,center_2 ATOMS2=center_1,center_3 ATOMS3=center_2,center_3 SWITCH={RATIONAL R_0=1.5}
+
+comb:  COMBINE ARG=alpha_1,alpha_2,alpha_3,CM.* COEFFICIENTS=-0.026,-0.406,-0.540,-0.735,-0.021,-0.043 PERIODIC=NO
+
+############################################################################################################################
+
+ptmetad: METAD ARG=comb PACE=100 HEIGHT=3.0 SIGMA=0.02 FILE=HILLS BIASFACTOR=8 TEMP=@TEMP@
+
+FLUSH STRIDE=500
+PRINT ...
+ ARG=alpha_1,alpha_2,alpha_3,CM.*,comb,ptmetad.*
+ STRIDE=500
+ FILE=COLVAR
+... PRINT
+
+ENDPLUMED

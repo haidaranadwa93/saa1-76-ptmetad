@@ -1,0 +1,58 @@
+# ---- GROMACS: trajectories, checkpoints, binary run files, backups ----
+*.xtc
+*.trr
+*.edr
+*.cpt
+*.tpr
+*.gro
+!inputs/**/*.gro
+\#*#
+*.log
+mdout.mdp
+
+# ---- PLUMED outputs ----
+HILLS*
+COLVAR*
+bck.*
+*.grid
+
+# ---- Simulation and analysis folders (live on $WORK, not in git) ----
+replica_*/
+setup/
+ptmetad/
+analysis/
+results/
+data/
+
+# ---- Generated files ----
+*.xvg
+*.ndx
+*.xpm
+*.eps
+*.png
+*.pdf
+*.pdb
+!inputs/structures/*.pdb
+
+# ---- Force field (third-party download) ----
+inputs/topology/*.ff/
+
+# ---- Local settings (account names, private paths) ----
+hpc.env
+!config/hpc.env
+
+# ---- HPC job output ----
+slurm-*.out
+*_[0-9]*.out
+*_[0-9]*.err
+
+# ---- Python, editors, OS ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.idea/
+.DS_Store
